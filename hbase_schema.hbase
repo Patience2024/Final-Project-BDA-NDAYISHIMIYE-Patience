@@ -1,0 +1,16 @@
+# HBase schema for AUCA e-commerce analytics.
+# Execute inside HBase shell: hbase shell scripts/hbase_schema.hbase
+
+# User browsing sessions: efficient scan by user and time.
+# Row key: user_id#reverse_timestamp#session_id
+create 'user_sessions', 'profile', 'device', 'pages', 'cart', 'metrics'
+
+# Product performance metrics: efficient scan by product and date.
+# Row key: product_id#yyyy-mm-dd
+create 'product_daily_metrics', 'views', 'cart', 'sales', 'revenue'
+
+# Example user session query.
+scan 'user_sessions', {STARTROW => 'user_000042#', STOPROW => 'user_000043#'}
+
+# Example product date-range query.
+scan 'product_daily_metrics', {STARTROW => 'prod_00123#2026-03-01', STOPROW => 'prod_00123#2026-06-30'}

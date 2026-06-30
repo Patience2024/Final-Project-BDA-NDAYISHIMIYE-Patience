@@ -1,0 +1,7 @@
+faker
+numpy
+pandas
+matplotlib
+pyspark
+pymongo
+happybase
